@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agents Command Center</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <input type="radio" name="theme-mode" id="theme-dark" class="state-ctrl" checked>
+    <input type="radio" name="theme-mode" id="theme-light" class="state-ctrl">
+    <input type="radio" name="text-size" id="size-normal" class="state-ctrl" checked>
+    <input type="radio" name="text-size" id="size-large" class="state-ctrl">
+
+    <div class="app-wrapper">
+        <main class="dashboard-layout">
+            
+            <aside class="sidebar">
+                <div class="logo">
+                    <h2 class="vivid-logo">AI AGENTS</h2>
+                </div>
+                <nav class="side-nav">
+                    <ul>
+                        <li data-tooltip="Dashboard Home"><a href="#home-section" class="nav-link"><span class="icon">🏠</span> <span class="nav-text">Home</span></a></li>
+                        <li data-tooltip="Statistics"><a href="#analytics-section" class="nav-link"><span class="icon">📊</span> <span class="nav-text">Analytics</span></a></li>
+                        <li data-tooltip="Manage Agents"><a href="#agents-section" class="nav-link"><span class="icon">🤖</span> <span class="nav-text">Agents Logs</span></a></li>
+                        <li data-tooltip="New Agent"><a href="#create-agent-section" class="nav-link"><span class="icon">➕</span> <span class="nav-text">Create Agent</span></a></li>
+                        
+                        <li class="settings-container">
+                            <input type="checkbox" id="settings-toggle" class="state-ctrl">
+                            <label for="settings-toggle" class="nav-link settings-btn">
+                                <span class="icon">⚙️</span> <span class="nav-text">Settings ▼</span>
+                            </label>
+                            
+                            <div class="settings-menu">
+                                <span class="settings-title">Theme</span>
+                                <label for="theme-dark" class="settings-option">⚫ Dark Mode</label>
+                                <label for="theme-light" class="settings-option">⚪ Light Mode</label>
+                                
+                                <span class="settings-title">Text Size</span>
+                                <label for="size-normal" class="settings-option">Aa Normal Text</label>
+                                <label for="size-large" class="settings-option">AA Large Text</label>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+            
+            <section class="main-content">
+                <header class="top-header">
+                    <input type="search" class="search-bar-input" placeholder="Search Agents...">
+                    <div class="user-profile">
+                        david ax
+                        <span class="notification-badge">3</span>
+                    </div>
+                </header>
+                
+                <div id="home-section" class="bento-box">
+                    <div class="card stat-card hover-effect">
+                        <h3>Active Agents</h3>
+                        <div class="stat-value">
+                            24 <span class="status-dot active"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="card stat-card hover-effect">
+                        <h3>System Analysis</h3>
+                        <input type="checkbox" id="modal-trigger" class="state-ctrl">
+                        <label for="modal-trigger" class="action-btn">Run Check</label>
+                        
+                        <div class="modal-overlay">
+                            <div class="modal-content card">
+                                <h3>Scanning Active Agents</h3>
+                                <div class="css-spinner active-on-click"></div>
+                                <p>Analyzing system parameters...</p>
+                                <label for="modal-trigger" class="close-btn">Close Window</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card stat-card hover-effect">
+                        <h3>Total Executions</h3>
+                        <div class="stat-value">12.5k</div>
+                    </div>
+
+                    <div class="card stat-card hover-effect">
+                        <h3>Success Rate</h3>
+                        <div class="stat-value success-text">98.2%</div>
+                    </div>
+                </div>
+
+                <div class="scrolling-sections">
+                    
+                    <div id="analytics-section" class="card chart-card hover-effect">
+                        <div class="chart-header">
+                            <h3>Tasks Completed by Top Agents</h3>
+                        </div>
+                        <div class="bar-chart-container">
+                            <div class="bar-chart">
+                                <div class="bar-group"><div class="bar bar-blue" style="height: 60%;" data-tooltip="120 Tasks"></div><span class="bar-label">Scraper</span></div>
+                                <div class="bar-group"><div class="bar bar-purple" style="height: 85%;" data-tooltip="170 Tasks"></div><span class="bar-label">Support</span></div>
+                                <div class="bar-group"><div class="bar bar-green" style="height: 40%;" data-tooltip="80 Tasks"></div><span class="bar-label">LeadGen</span></div>
+                                <div class="bar-group"><div class="bar bar-blue" style="height: 75%;" data-tooltip="150 Tasks"></div><span class="bar-label">Analyzer</span></div>
+                                <div class="bar-group"><div class="bar bar-purple" style="height: 95%;" data-tooltip="190 Tasks"></div><span class="bar-label">Writer</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="agents-section" class="card agents-list-card">
+                        <div class="card-header">
+                            <h3>Recent Executions</h3>
+                            <div class="toggle-container">
+                                <span class="toggle-label-text">Live Updates</span>
+                                <input type="checkbox" id="live-toggle" class="css-toggle-checkbox">
+                                <label for="live-toggle" class="css-toggle-label"></label>
+                            </div>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Agent Profile</th>
+                                        <th>Task Description</th>
+                                        <th>Status</th>
+                                        <th>Duration</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="agent-row">
+                                        <td>
+                                            <input type="checkbox" id="agent-1-toggle" class="state-ctrl detail-toggle">
+                                            <label for="agent-1-toggle" class="agent-info clickable-row">
+                                                <img src="https://i.pravatar.cc/40?u=1" alt="Agent" class="agent-img">
+                                                <span>Data Scraper 1 ▼</span>
+                                            </label>
+                                        </td>
+                                        <td>Extracting ecommerce prices</td>
+                                        <td><span class="badge success">Complete</span></td>
+                                        <td>12m 45s</td>
+                                    </tr>
+                                    <tr class="details-row">
+                                        <td colspan="4">
+                                            <div class="details-content">
+                                                <strong>System Info:</strong> Running on Node.js Cluster | <strong>Memory:</strong> 256MB | <strong>Region:</strong> US-East
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr class="agent-row">
+                                        <td>
+                                            <input type="checkbox" id="agent-2-toggle" class="state-ctrl detail-toggle">
+                                            <label for="agent-2-toggle" class="agent-info clickable-row">
+                                                <img src="https://i.pravatar.cc/40?u=2" alt="Agent" class="agent-img">
+                                                <span>Customer Support ▼</span>
+                                            </label>
+                                        </td>
+                                        <td>Handling ticket #8492</td>
+                                        <td><span class="badge running">Running</span></td>
+                                        <td>02m 10s</td>
+                                    </tr>
+                                    <tr class="details-row">
+                                        <td colspan="4">
+                                            <div class="details-content">
+                                                <strong>Current Status:</strong> Processing natural language query | <strong>Load:</strong> High
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="create-agent-section" class="card create-agent-card hover-effect">
+                        <h3>Deploy New Agent</h3>
+                        <form action="https://formspree.io/f/your_endpoint_here" method="POST" class="agent-form">
+                            <div class="form-group">
+                                <label>Agent Name</label>
+                                <input type="text" name="agent_name" required placeholder="e.g. SalesBot">
+                            </div>
+                            <div class="form-group">
+                                <label>Model Selection</label>
+                                <select name="ai_model" required>
+                                    <option value="" disabled selected>Select Model...</option>
+                                    <option value="gpt4">GPT-4o</option>
+                                    <option value="claude">Claude 3 Opus</option>
+                                    <option value="gemini">Gemini Pro</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="submit-btn">Initialize Deployment</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="floating-contact-wrapper">
+        <input type="checkbox" id="contact-toggle" class="state-ctrl">
+        <label for="contact-toggle" class="floating-btn" data-tooltip="Contact Support">💬</label>
+        
+        <div class="contact-modal">
+            <div class="contact-header">
+                <h3>Support Request</h3>
+                <label for="contact-toggle" class="close-contact-btn">✖</label>
+            </div>
+            <form action="https://formspree.io/f/your_endpoint_here" method="POST" class="agent-form">
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" name="user_name" required placeholder="david ax">
+                </div>
+                <div class="form-group">
+                    <label>Issue Description</label>
+                    <input type="text" name="issue" required placeholder="How can we help?">
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
